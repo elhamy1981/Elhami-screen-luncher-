@@ -2,6 +2,7 @@ package com.cherokee.launcher.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -40,7 +41,7 @@ fun StatusBar(onToggle: () -> Unit = {}, onOpen: () -> Unit = {}) {
     val style = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
     Row(
         Modifier.fillMaxWidth().height(44.dp).background(UC.StatusBar)
-            .pointerInput(Unit) { androidx.compose.foundation.gestures.detectVerticalDragGestures { _, dy -> if (dy > 8) onOpen() } }
+            .pointerInput(Unit) { detectVerticalDragGestures { _, dy -> if (dy > 8) onOpen() } }
             .clickable { onToggle() }
             .padding(horizontal = 20.dp),
         verticalAlignment = Alignment.CenterVertically,
