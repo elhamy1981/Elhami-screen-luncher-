@@ -74,6 +74,12 @@ jobs:
               </style>
           </resources>
           EOF
+      - name: Place new files
+        run: |
+          D=proj/app/src/main/java/com/cherokee/launcher
+          cp DriveInfo.kt $D/data/
+          cp DriveCard.kt $D/ui/
+          cp OverlayBarService.kt $D/
       - name: Build debug APK
         working-directory: proj
         run: gradle assembleDebug --no-daemon
